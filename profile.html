@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@kullanici | gnylink</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0c1b; color: white; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 40px 20px; }
+        .profile-container { text-align: center; margin-bottom: 30px; max-width: 400px; width: 100%; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ff7b00; margin-bottom: 15px; object-fit: cover; }
+        .username { font-size: 20px; font-weight: 600; margin-bottom: 5px; }
+        .bio { font-size: 14px; color: #b3b3b3; }
+        .links-container { max-width: 400px; width: 100%; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+        .link-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; backdrop-filter: blur(10px); }
+        .link-btn:hover { background: #ff7b00; border-color: #ff7b00; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255, 123, 0, 0.3); }
+        .ad-container { max-width: 400px; width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 15px; text-align: center; margin-top: auto; margin-bottom: 30px; }
+        .ad-label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .ad-box { width: 100%; height: 100px; background: #1a162b; display: flex; justify-content: center; align-items: center; color: #444; font-size: 13px; border-radius: 8px; }
+        .footer-logo { text-decoration: none; color: rgba(255, 255, 255, 0.4); font-size: 12px; font-weight: 400; transition: 0.3s; }
+        .footer-logo strong { color: #ff7b00; }
+        .footer-logo:hover { color: white; }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <img src="https://unsplash.com" alt="Avatar" class="avatar">
+        <div class="username">@melisa_yılmaz</div>
+        <div class="bio">Moda & Yaşam Tarzı İçerikleri ✨ | Kombin linklerim aşağıda!</div>
+    </div>
+    <div class="links-container">
+        <a href="https://example.com" target="_blank" class="link-btn">🛍️ Günlük Kıyafetlerim (Satın Al)</a>
+        <a href="https://youtube.com" target="_blank" class="link-btn">🎥 Yeni YouTube Videom</a>
+        <a href="https://example.com" target="_blank" class="link-btn">📸 Fotoğraf Filtrelerim</a>
+    </div>
+    <div class="ad-container">
+        <div class="ad-label">Sponsorlu Reklam</div>
+        <div class="ad-box">[Google AdSense Reklam Alanı]</div>
+    </div>
+    <a href="#" target="_blank" class="footer-logo">
+        Altyapı: <strong>gnylink</strong> - Sen de link paylaşarak para kazan
+    </a>
+</body>
+</html>

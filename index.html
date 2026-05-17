@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gnylink - Hoş Geldiniz</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; justify-content: center; align-items: center; height: 100vh; color: #333; }
+        .container { background: #ffffff; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); width: 100%; max-width: 400px; text-align: center; }
+        h2 { margin-bottom: 10px; font-weight: 600; color: #4a4a4a; }
+        p { font-size: 14px; color: #777; margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; font-size: 12px; margin-bottom: 5px; color: #666; font-weight: 600; }
+        .input-group input { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; outline: none; transition: 0.3s; }
+        .input-group input:focus { border-color: #667eea; }
+        .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 10px; color: white; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .switch-form { margin-top: 20px; font-size: 13px; }
+        .switch-form a { color: #667eea; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Giriş Ekranı -->
+        <div id="login-view">
+            <h2>Tekrar Hoş Geldiniz!</h2>
+            <p>Akıllı biyografi linklerinizi yönetmek için giriş yapın.</p>
+            <div class="input-group">
+                <label>E-POSTA ADRESİ</label>
+                <input type="email" placeholder="ornek@domain.com">
+            </div>
+            <div class="input-group">
+                <label>ŞİFRE</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="alert('Giriş başarılı! Veri tabanı bağlantısı bir sonraki aşamada kurulacak.')">Giriş Yap</button>
+            <div class="switch-form">
+                Hesabınız yok mu? <a href="#" onclick="toggleForm(true)">Kayıt Ol</a>
+            </div>
+        </div>
+
+        <!-- Kayıt Ekranı -->
+        <div id="signup-view" style="display: none;">
+            <h2>Hesap Oluştur</h2>
+            <p>Profil linkinizden hemen bugün pasif gelir kazanmaya başlayın.</p>
+            <div class="input-group">
+                <label>ADINIZ SOYADINIZ</label>
+                <input type="text" placeholder="Ahmet Yılmaz">
+            </div>
+            <div class="input-group">
+                <label>E-POSTA ADRESİ</label>
+                <input type="email" placeholder="ornek@domain.com">
+            </div>
+            <div class="input-group">
+                <label>ŞİFRE</label>
+                <input type="password" placeholder="En az 6 karakter">
+            </div>
+            <button class="btn" onclick="alert('Kayıt başarılı! Veri tabanı bağlantısı bir sonraki aşamada kurulacak.')">Kayıt Ol</button>
+            <div class="switch-form">
+                Zaten hesabınız var mı? <a href="#" onclick="toggleForm(false)">Giriş Yap</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleForm(showSignup) {
+            document.getElementById('login-view').style.display = showSignup ? 'none' : 'block';
+            document.getElementById('signup-view').style.display = showSignup ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
