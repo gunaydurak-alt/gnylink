@@ -29,13 +29,13 @@
             <p>Akıllı biyografi linklerinizi yönetmek için giriş yapın.</p>
             <div class="input-group">
                 <label>E-POSTA ADRESİ</label>
-                <input type="email" placeholder="ornek@domain.com">
+                <input type="email" id="login-email" placeholder="ornek@domain.com">
             </div>
             <div class="input-group">
                 <label>ŞİFRE</label>
-                <input type="password" placeholder="••••••••">
+                <input type="password" id="login-password" placeholder="••••••••">
             </div>
-            <button class="btn" onclick="alert('Giriş başarılı! Veri tabanı bağlantısı bir sonraki aşamada kurulacak.')">Giriş Yap</button>
+            <button class="btn" onclick="handleLogin()">Giriş Yap</button>
             <div class="switch-form">
                 Hesabınız yok mu? <a href="#" onclick="toggleForm(true)">Kayıt Ol</a>
             </div>
@@ -46,27 +46,79 @@
             <h2>Hesap Oluştur</h2>
             <p>Profil linkinizden hemen bugün pasif gelir kazanmaya başlayın.</p>
             <div class="input-group">
-                <label>ADINIZ SOYADINIZ</label>
-                <input type="text" placeholder="Ahmet Yılmaz">
+                <label>KULLANICI ADI (Boşluk bırakmayın)</label>
+                <input type="text" id="signup-username" placeholder="melisayilmaz">
             </div>
             <div class="input-group">
                 <label>E-POSTA ADRESİ</label>
-                <input type="email" placeholder="ornek@domain.com">
+                <input type="email" id="signup-email" placeholder="ornek@domain.com">
             </div>
             <div class="input-group">
                 <label>ŞİFRE</label>
-                <input type="password" placeholder="En az 6 karakter">
+                <input type="password" id="signup-password" placeholder="En az 6 karakter">
             </div>
-            <button class="btn" onclick="alert('Kayıt başarılı! Veri tabanı bağlantısı bir sonraki aşamada kurulacak.')">Kayıt Ol</button>
+            <button class="btn" onclick="handleSignup()">Kayıt Ol</button>
             <div class="switch-form">
                 Zaten hesabınız var mı? <a href="#" onclick="toggleForm(false)">Giriş Yap</a>
             </div>
         </div>
     </div>
+
     <script>
         function toggleForm(showSignup) {
             document.getElementById('login-view').style.display = showSignup ? 'none' : 'block';
             document.getElementById('signup-view').style.display = showSignup ? 'block' : 'none';
+        }
+
+        function handleSignup() {
+            const username = document.getElementById('signup-username').value.trim().toLowerCase();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if(!username || !email || !password) {
+                alert("Lütfen tüm alanları doldurun!");
+                return;
+            }
+
+            // Kullanıcıyı yerel hafızaya kaydet
+            localStorage.setItem('activeUser', username);
+            localStorage.setItem(username + '_email', email);
+            localStorage.setItem(username + '_password', password);
+            
+            // Eğer daha önce link eklenmemişse boş bir liste oluştur
+            if(!localStorage.getItem(username + '_links')) {
+                localStorage.setItem(username + '_links', JSON.stringify([]));
+            }
+
+            alert("Kayıt başarılı! Panele yönlendiriliyorsunuz.");
+            window.location.href = "dashboard.html";
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if(!email || !password) {
+                alert("Lütfen tüm alanları doldurun!");
+                return;
+            }
+
+            // Basit bir arama simülasyonu
+            let userFound = null;
+            for(let i=0; i<localStorage.length; i++) {
+                let key = localStorage.key(i);
+                if(key.endsWith('_email') && localStorage.getItem(key) === email) {
+                    userFound = key.replace('_email', '');
+                    break;
+                }
+            }
+
+            if(userFound && localStorage.getItem(userFound + '_password') === password) {
+                localStorage.setItem('activeUser', userFound);
+                window.location.href = "dashboard.html";
+            } else {
+                alert("E-posta veya şifre hatalı! (Önce kayıt olmayı deneyin)");
+            }
         }
     </script>
 </body>

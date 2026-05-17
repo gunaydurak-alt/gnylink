@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@kullanici | gnylink</title>
+    <title>gnylink - Profil Alanı</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -26,20 +26,45 @@
 <body>
     <div class="profile-container">
         <img src="https://unsplash.com" alt="Avatar" class="avatar">
-        <div class="username">@melisa_yılmaz</div>
-        <div class="bio">Moda & Yaşam Tarzı İçerikleri ✨ | Kombin linklerim aşağıda!</div>
+        <div class="username" id="profile-username">@user</div>
+        <div class="bio">gnylink dünyasına hoş geldiniz! Eklediğim bağlantılar aşağıdadır.</div>
     </div>
-    <div class="links-container">
-        <a href="https://example.com" target="_blank" class="link-btn">🛍️ Günlük Kıyafetlerim (Satın Al)</a>
-        <a href="https://youtube.com" target="_blank" class="link-btn">🎥 Yeni YouTube Videom</a>
-        <a href="https://example.com" target="_blank" class="link-btn">📸 Fotoğraf Filtrelerim</a>
-    </div>
+    
+    <!-- Kullanıcının panele eklediği butonlar buraya otomatik dizilecek -->
+    <div class="links-container" id="profile-links-display"></div>
+
     <div class="ad-container">
         <div class="ad-label">Sponsorlu Reklam</div>
         <div class="ad-box">[Google AdSense Reklam Alanı]</div>
     </div>
-    <a href="#" target="_blank" class="footer-logo">
+    <a href="index.html" target="_blank" class="footer-logo">
         Altyapı: <strong>gnylink</strong> - Sen de link paylaşarak para kazan
     </a>
+
+    <script>
+        const activeUser = localStorage.getItem('activeUser') || 'misafir';
+        document.getElementById('profile-username').innerText = "@" + activeUser;
+
+        function displayProfileLinks() {
+            const displayArea = document.getElementById('profile-links-display');
+            const links = JSON.parse(localStorage.getItem(activeUser + '_links')) || [];
+
+            if(links.length === 0) {
+                displayArea.innerHTML = "<p style='color:#888; text-align:center;'>Henüz bir link eklenmedi.</p>";
+                return;
+            }
+
+            links.forEach(item => {
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = "_blank";
+                a.className = "link-btn";
+                a.innerText = item.title;
+                displayArea.appendChild(a);
+            });
+        }
+
+        displayProfileLinks();
+    </script>
 </body>
 </html>

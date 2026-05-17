@@ -34,27 +34,27 @@
     <div class="sidebar">
         <h1>gnylink</h1>
         <a href="#" class="active">Panel</a>
-        <a href="#">Sayfamı Gör</a>
-        <a href="#">Kazanç & Cüzdan</a>
-        <a href="#" style="margin-top: auto; color: #ff4d4d;">Çıkış Yap</a>
+        <a href="profile.html">Sayfamı Gör</a>
+        <a href="#" onclick="alert('Cüzdan sistemi simulasyon modundadır. Reklam ağları bağlandığında aktifleşecektir.')">Kazanç & Cüzdan</a>
+        <a href="index.html" style="margin-top: auto; color: #ff4d4d;">Çıkış Yap</a>
     </div>
     <div class="main-content">
         <div class="header">
-            <h2>Hoş Geldin, Üretici!</h2>
-            <p>Senin Linkin: <strong style="color: #ff7b00;">://gnylink.com</strong></p>
+            <h2>Hoş Geldin, <span id="welcome-name">Üretici</span>!</h2>
+            <p>Senin Profil Linkin: <a href="profile.html" id="user-profile-link" style="color: #ff7b00; font-weight: bold; text-decoration: none;">Profil Sayfasına Git</a></p>
         </div>
         <div class="stats-grid">
             <div class="card">
                 <h3>Toplam İzlenme</h3>
-                <p>14.250</p>
+                <p>120</p>
             </div>
             <div class="card">
                 <h3>Link Tıklamaları</h3>
-                <p>3.840</p>
+                <p id="total-clicks">0</p>
             </div>
             <div class="card">
                 <h3>Kazancım</h3>
-                <p class="highlight">$71.20</p>
+                <p class="highlight">$0.45</p>
             </div>
         </div>
         <div class="link-section">
@@ -64,29 +64,44 @@
                 <input type="url" id="link-url" placeholder="Link Adresi (https://...)">
                 <button class="btn" onclick="addLink()">Ekle</button>
             </div>
-            <ul class="links-list" id="links-container">
-                <li>
-                    <div>
-                        <strong>YouTube Kanalım</strong><br>
-                        <small style="color: #888;">https://youtube.com</small>
-                    </div>
-                    <span style="color: #888; font-size: 13px;">1.200 Tıklama</span>
-                </li>
-            </ul>
+            <ul class="links-list" id="links-container"></ul>
         </div>
     </div>
+
     <script>
+        const activeUser = localStorage.getItem('activeUser') || 'misafir';
+        document.getElementById('welcome-name').innerText = "@" + activeUser;
+
+        // Sayfa yüklendiğinde mevcut linkleri getir
+        function loadLinks() {
+            const container = document.getElementById('links-container');
+            container.innerHTML = "";
+            const links = JSON.parse(localStorage.getItem(activeUser + '_links')) || [];
+            
+            document.getElementById('total-clicks').innerText = links.length * 4; // Rastgele test rakamı
+
+            links.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<div><strong>${item.title}</strong><br><small style="color: #888;">${item.url}</small></div><span style="color: #888; font-size: 13px;">Aktif</span>`;
+                container.appendChild(li);
+            });
+        }
+
         function addLink() {
             const title = document.getElementById('link-title').value;
             const url = document.getElementById('link-url').value;
             if(!title || !url) { alert("Lütfen iki alanı da doldurun!"); return; }
-            const container = document.getElementById('links-container');
-            const li = document.createElement('li');
-            li.innerHTML = `<div><strong>${title}</strong><br><small style="color: #888;">${url}</small></div><span style="color: #888; font-size: 13px;">0 Tıklama</span>`;
-            container.appendChild(li);
+
+            const links = JSON.parse(localStorage.getItem(activeUser + '_links')) || [];
+            links.push({ title: title, url: url });
+            localStorage.setItem(activeUser + '_links', JSON.stringify(links));
+
             document.getElementById('link-title').value = '';
             document.getElementById('link-url').value = '';
+            loadLinks();
         }
+
+        loadLinks();
     </script>
 </body>
 </html>
